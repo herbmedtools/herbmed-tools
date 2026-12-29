@@ -1,1 +1,448 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
+<title>Simple Calculator - Free Online Calculator | HerbMed Tools</title>
+
+<meta name="description" content="Use our free online calculator for addition, subtraction, multiplication and division.">
+
+<meta name="robots" content="index, follow">
+
+<link rel="canonical" href="https://herbmedtools.github.io/herbmed-tools/">
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 20px;
+    font-family: Arial, sans-serif;
+    background: #f1f5f9;
+    color: #1e293b;
+}
+
+.container {
+    max-width: 420px;
+    margin: 35px auto;
+}
+
+h1 {
+    text-align: center;
+    color: #166534;
+    font-size: 28px;
+}
+
+.subtitle {
+    text-align: center;
+    color: #64748b;
+    margin-bottom: 25px;
+}
+
+.calculator {
+    background: white;
+    padding: 20px;
+    border-radius: 18px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.10);
+}
+
+.display {
+    width: 100%;
+    min-height: 75px;
+    padding: 15px;
+    margin-bottom: 18px;
+    border: 2px solid #e2e8f0;
+    border-radius: 12px;
+    background: #f8fafc;
+    font-size: 30px;
+    text-align: right;
+    color: #0f172a;
+    overflow-wrap: anywhere;
+}
+
+.buttons {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+}
+
+button {
+    min-height: 58px;
+    border: none;
+    border-radius: 12px;
+    background: #e2e8f0;
+    color: #1e293b;
+    font-size: 21px;
+    font-weight: bold;
+    cursor: pointer;
+    touch-action: manipulation;
+}
+
+button:active {
+    transform: scale(0.96);
+}
+
+.operator {
+    background: #dbeafe;
+    color: #1d4ed8;
+}
+
+.clear {
+    background: #fee2e2;
+    color: #dc2626;
+    grid-column: span 2;
+}
+
+.equal {
+    background: #15803d;
+    color: white;
+}
+
+.zero {
+    grid-column: span 2;
+}
+
+.instructions {
+    margin-top: 25px;
+    padding: 15px;
+    background: white;
+    border-radius: 12px;
+    line-height: 1.7;
+}
+
+footer {
+    text-align: center;
+    margin-top: 25px;
+    color: #64748b;
+    font-size: 14px;
+}
+
+@media (max-width: 360px) {
+    body {
+        padding: 10px;
+    }
+
+    button {
+        min-height: 52px;
+        font-size: 19px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<main class="container">
+
+<h1>Simple Calculator</h1>
+
+<p class="subtitle">
+Free Online Calculator by HerbMed Tools
+</p>
+
+<section class="calculator" aria-label="Simple Calculator">
+
+<div
+    class="display"
+    id="display"
+    role="status"
+    aria-live="polite"
+>0</div>
+
+<div class="buttons">
+
+<button class="clear" onclick="clearAll()">AC</button>
+<button class="operator" onclick="backspace()">⌫</button>
+<button class="operator" onclick="appendOperator('/')">÷</button>
+
+<button onclick="appendNumber('7')">7</button>
+<button onclick="appendNumber('8')">8</button>
+<button onclick="appendNumber('9')">9</button>
+<button class="operator" onclick="appendOperator('*')">×</button>
+
+<button onclick="appendNumber('4')">4</button>
+<button onclick="appendNumber('5')">5</button>
+<button onclick="appendNumber('6')">6</button>
+<button class="operator" onclick="appendOperator('-')">−</button>
+
+<button onclick="appendNumber('1')">1</button>
+<button onclick="appendNumber('2')">2</button>
+<button onclick="appendNumber('3')">3</button>
+<button class="operator" onclick="appendOperator('+')">+</button>
+
+<button class="zero" onclick="appendNumber('0')">0</button>
+<button onclick="appendDecimal()">.</button>
+<button class="equal" onclick="calculate()">=</button>
+
+</div>
+</section>
+
+<section class="instructions">
+<h2>How to Use</h2>
+<p>Enter numbers and select arithmetic operations.</p>
+<p>You can enter multiple numbers in one calculation.</p>
+<p>Press equals to see the final result.</p>
+<p>Use AC to clear all and Backspace to delete the last character.</p>
+</section>
+
+<footer>
+© 2026 HerbMed Tools. All Rights Reserved.
+</footer>
+
+</main>
+
+<script>
+
+const display = document.getElementById("display");
+
+let expression = "";
+let resetNext = false;
+
+function updateDisplay() {
+    display.textContent = expression || "0";
+}
+
+function appendNumber(number) {
+
+    if (resetNext) {
+        expression = "";
+        resetNext = false;
+    }
+
+    const lastNumber = expression.match(/[0-9.]+$/);
+
+    if (lastNumber && lastNumber[0] === "0") {
+        expression = expression.slice(0, -1) + number;
+    } else {
+        expression += number;
+    }
+
+    updateDisplay();
+}
+
+function appendDecimal() {
+
+    if (resetNext) {
+        expression = "";
+        resetNext = false;
+    }
+
+    const lastNumber = expression.match(/[0-9.]+$/);
+
+    if (lastNumber && lastNumber[0].includes(".")) {
+        return;
+    }
+
+    if (!lastNumber) {
+        expression += "0.";
+    } else {
+        expression += ".";
+    }
+
+    updateDisplay();
+}
+
+function appendOperator(operator) {
+
+    if (!expression) {
+        if (operator === "-") {
+            expression = "-";
+            updateDisplay();
+        }
+        return;
+    }
+
+    if (resetNext) {
+        resetNext = false;
+    }
+
+    if (/[+\-*/.]$/.test(expression)) {
+
+        if (expression.endsWith(".")) {
+            return;
+        }
+
+        expression = expression.slice(0, -1);
+    }
+
+    expression += operator;
+
+    updateDisplay();
+}
+
+function evaluateExpression(input) {
+
+    const tokens = input.match(
+        /(?:\d+(?:\.\d*)?|\.\d+)|[+\-*/]/g
+    );
+
+    if (!tokens || tokens.join("") !== input) {
+        throw new Error("Invalid calculation");
+    }
+
+    let position = 0;
+
+    function parseFactor() {
+
+        let sign = 1;
+
+        if (tokens[position] === "+") {
+            position++;
+        } else if (tokens[position] === "-") {
+            sign = -1;
+            position++;
+        }
+
+        const token = tokens[position];
+
+        if (!token || !/^(?:\d+(?:\.\d*)?|\.\d+)$/.test(token)) {
+            throw new Error("Invalid number");
+        }
+
+        position++;
+
+        return sign * Number(token);
+    }
+
+    function parseTerm() {
+
+        let result = parseFactor();
+
+        while (
+            tokens[position] === "*" ||
+            tokens[position] === "/"
+        ) {
+
+            const operator = tokens[position++];
+            const next = parseFactor();
+
+            if (operator === "*") {
+                result *= next;
+            } else {
+
+                if (next === 0) {
+                    throw new Error("Cannot divide by zero");
+                }
+
+                result /= next;
+            }
+        }
+
+        return result;
+    }
+
+    function parseExpression() {
+
+        let result = parseTerm();
+
+        while (
+            tokens[position] === "+" ||
+            tokens[position] === "-"
+        ) {
+
+            const operator = tokens[position++];
+            const next = parseTerm();
+
+            if (operator === "+") {
+                result += next;
+            } else {
+                result -= next;
+            }
+        }
+
+        return result;
+    }
+
+    const result = parseExpression();
+
+    if (position !== tokens.length || !Number.isFinite(result)) {
+        throw new Error("Invalid calculation");
+    }
+
+    return result;
+}
+
+function formatNumber(number) {
+
+    if (!Number.isFinite(number)) {
+        return "Error";
+    }
+
+    return String(Number(number.toPrecision(12)));
+}
+
+function calculate() {
+
+    if (!expression || /[+\-*/.]$/.test(expression)) {
+        return;
+    }
+
+    try {
+
+        const result = evaluateExpression(expression);
+
+        expression = formatNumber(result);
+        resetNext = true;
+
+    } catch (error) {
+
+        expression = "Error";
+        resetNext = true;
+    }
+
+    updateDisplay();
+}
+
+function clearAll() {
+
+    expression = "";
+    resetNext = false;
+
+    updateDisplay();
+}
+
+function backspace() {
+
+    if (resetNext) {
+        resetNext = false;
+    }
+
+    if (expression === "Error") {
+        expression = "";
+    } else {
+        expression = expression.slice(0, -1);
+    }
+
+    updateDisplay();
+}
+
+document.addEventListener("keydown", function(event) {
+
+    const key = event.key;
+
+    if (/^[0-9]$/.test(key)) {
+        appendNumber(key);
+    } else if (key === ".") {
+        appendDecimal();
+    } else if (["+", "-", "*", "/"].includes(key)) {
+        appendOperator(key);
+    } else if (key === "Enter" || key === "=") {
+        event.preventDefault();
+        calculate();
+    } else if (key === "Backspace") {
+        backspace();
+    } else if (key === "Escape") {
+        clearAll();
+    }
+
+});
+
+updateDisplay();
+
+</script>
+
+</body>
+</html>
