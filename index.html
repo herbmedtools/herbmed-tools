@@ -6,7 +6,7 @@
 
 <title>Simple Calculator - Free Online Calculator | HerbMed Tools</title>
 
-<meta name="description" content="Use our free online simple calculator to perform addition, subtraction, multiplication, division and percentage calculations.">
+<meta name="description" content="Use our free online calculator for addition, subtraction, multiplication, division and percentage calculations.">
 
 <meta name="robots" content="index, follow">
 
@@ -144,17 +144,13 @@ Free Online Calculator by HerbMed Tools
 
 <section class="calculator" aria-label="Simple Calculator">
 
-<div
-    class="display"
-    id="display"
-    role="status"
-    aria-live="polite"
->0</div>
+<div class="display" id="display"
+role="status" aria-live="polite">0</div>
 
 <div class="buttons">
 
-<button class="clear" onclick="clearAll()" aria-label="Clear">AC</button>
-<button class="operator" onclick="backspace()" aria-label="Backspace">⌫</button>
+<button class="clear" onclick="clearAll()">AC</button>
+<button class="operator" onclick="backspace()">⌫</button>
 <button class="operator" onclick="chooseOperator('%')">%</button>
 <button class="operator" onclick="chooseOperator('/')">÷</button>
 
@@ -183,6 +179,7 @@ Free Online Calculator by HerbMed Tools
 <section class="instructions">
 <h2>How to Use</h2>
 <p>Enter numbers and select an arithmetic operation.</p>
+<p>You can enter multiple numbers in one calculation.</p>
 <p>Press the equals button to see your result.</p>
 <p>Use AC to clear all and the backspace button to delete the last digit.</p>
 <p>Use the percentage button to calculate a percentage.</p>
@@ -195,38 +192,17 @@ Free Online Calculator by HerbMed Tools
 </main>
 
 <script>
-
 const display = document.getElementById("display");
 
 let current = "0";
 let previous = null;
 let operator = null;
+let expression = "";
 let resetNext = false;
 
 function updateDisplay() {
-
-    if (operator !== null && previous !== null) {
-
-        const symbols = {
-            "+": "+",
-            "-": "−",
-            "*": "×",
-            "/": "÷"
-        };
-
-        const firstNumber = formatNumber(previous);
-
-        if (resetNext) {
-            display.textContent =
-                firstNumber + symbols[operator];
-        } else {
-            display.textContent =
-                firstNumber + symbols[operator] + current;
-        }
-
-    } else {
-        display.textContent = current;
-    }
+    display.textContent =
+        expression + (resetNext ? "" : current);
 }
 
 function appendNumber(number) {
@@ -235,7 +211,9 @@ function appendNumber(number) {
         current = number;
         resetNext = false;
     } else {
-        current = current === "0" ? number : current + number;
+        current = current === "0"
+            ? number
+            : current + number;
     }
 
     updateDisplay();
@@ -255,78 +233,119 @@ function appendDecimal() {
     updateDisplay();
 }
 
+function applyOperation(a, b, op) {
+
+    let result;
+
+    switch (op) {
+        case "+":
+            result = a + b;
+            break;
+
+        case "-":
+            result = a - b;
+            break;
+
+        case "*":
+            result = a * b;
+            break;
+
+        case "/":
+            if (b === 0) return null;
+            result = a / b;
+            break;
+
+        default:
+            return null;
+    }
+
+    return result;
+}
+
 function chooseOperator(nextOperator) {
 
     if (current === "Error") return;
 
     if (nextOperator === "%") {
-
         current = formatNumber(Number(current) / 100);
-
+        resetNext = false;
         updateDisplay();
         return;
     }
 
-    if (operator !== null && !resetNext) {
-        calculate();
+    // Allow changing an operator before entering
+    // the next number.
+    if (resetNext && operator !== null) {
+
+        expression = expression.slice(0, -1)
+            + getSymbol(nextOperator);
+
+        operator = nextOperator;
+        updateDisplay();
+        return;
     }
 
-    previous = Number(current);
+    if (operator === null) {
+        previous = Number(current);
+    } else {
+        previous = applyOperation(
+            previous,
+            Number(current),
+            operator
+        );
+
+        if (previous === null) {
+            showError();
+            return;
+        }
+    }
+
+    expression += current + getSymbol(nextOperator);
+
     operator = nextOperator;
+    current = "0";
     resetNext = true;
 
     updateDisplay();
 }
 
+function getSymbol(op) {
+
+    const symbols = {
+        "+": "+",
+        "-": "−",
+        "*": "×",
+        "/": "÷"
+    };
+
+    return symbols[op] || op;
+}
+
 function calculate() {
 
-    if (
-        operator === null ||
+    if (operator === null ||
         previous === null ||
-        current === "Error" ||
-        resetNext
-    ) {
+        resetNext ||
+        current === "Error") {
         return;
     }
 
-    const second = Number(current);
-    let result;
+    const result = applyOperation(
+        previous,
+        Number(current),
+        operator
+    );
 
-    switch (operator) {
-
-        case "+":
-            result = previous + second;
-            break;
-
-        case "-":
-            result = previous - second;
-            break;
-
-        case "*":
-            result = previous * second;
-            break;
-
-        case "/":
-
-            if (second === 0) {
-
-                current = "Error";
-                previous = null;
-                operator = null;
-                resetNext = true;
-
-                updateDisplay();
-                return;
-            }
-
-            result = previous / second;
-            break;
+    if (result === null) {
+        showError();
+        return;
     }
 
     current = formatNumber(result);
 
     previous = null;
     operator = null;
+    expression = "";
     resetNext = true;
 
     updateDisplay();
@@ -341,11 +360,23 @@ function formatNumber(number) {
     return String(Number(number.toPrecision(12)));
 }
 
+function showError() {
+
+    current = "Error";
+    previous = null;
+    operator = null;
+    expression = "";
+    resetNext = true;
+
+    updateDisplay();
+}
+
 function clearAll() {
 
     current = "0";
     previous = null;
     operator = null;
+    expression = "";
     resetNext = false;
 
     updateDisplay();
@@ -354,12 +385,9 @@ function clearAll() {
 function backspace() {
 
     if (resetNext || current === "Error") {
-
         current = "0";
         resetNext = false;
-
     } else {
-
         current = current.length > 1
             ? current.slice(0, -1)
             : "0";
@@ -395,7 +423,6 @@ document.addEventListener("keydown", function(event) {
         clearAll();
     }
 });
-
 </script>
 
 </body>
