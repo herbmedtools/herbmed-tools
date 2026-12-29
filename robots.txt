@@ -1,0 +1,5 @@
+
+User-agent: *
+Allow: /
+
+Sitemap: https://herbmedtools.github.io/herbmed-tools/sitemap.xml
