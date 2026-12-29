@@ -1,0 +1,345 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Simple Calculator - Free Online Calculator | HerbMed Tools</title>
+
+<meta name="description" content="Use our free online simple calculator to perform addition, subtraction, multiplication, division and percentage calculations.">
+
+<meta name="robots" content="index, follow">
+
+<link rel="canonical" href="https://herbmedtools.github.io/herbmed-tools/">
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 20px;
+    font-family: Arial, sans-serif;
+    background: #f1f5f9;
+    color: #1e293b;
+}
+
+.container {
+    max-width: 420px;
+    margin: 35px auto;
+}
+
+h1 {
+    text-align: center;
+    color: #166534;
+    font-size: 28px;
+}
+
+.subtitle {
+    text-align: center;
+    color: #64748b;
+    margin-bottom: 25px;
+}
+
+.calculator {
+    background: #ffffff;
+    padding: 20px;
+    border-radius: 18px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.10);
+}
+
+.display {
+    width: 100%;
+    min-height: 75px;
+    padding: 15px;
+    margin-bottom: 18px;
+    border: 2px solid #e2e8f0;
+    border-radius: 12px;
+    background: #f8fafc;
+    font-size: 30px;
+    text-align: right;
+    color: #0f172a;
+    overflow-wrap: anywhere;
+}
+
+.buttons {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+}
+
+button {
+    min-height: 58px;
+    border: none;
+    border-radius: 12px;
+    background: #e2e8f0;
+    color: #1e293b;
+    font-size: 21px;
+    font-weight: bold;
+    cursor: pointer;
+    touch-action: manipulation;
+}
+
+button:active {
+    transform: scale(0.96);
+}
+
+.operator {
+    background: #dbeafe;
+    color: #1d4ed8;
+}
+
+.clear {
+    background: #fee2e2;
+    color: #dc2626;
+}
+
+.equal {
+    background: #15803d;
+    color: white;
+}
+
+.zero {
+    grid-column: span 2;
+}
+
+.instructions {
+    margin-top: 25px;
+    padding: 15px;
+    background: white;
+    border-radius: 12px;
+    line-height: 1.7;
+}
+
+footer {
+    text-align: center;
+    margin-top: 25px;
+    color: #64748b;
+    font-size: 14px;
+}
+
+@media (max-width: 360px) {
+    body {
+        padding: 10px;
+    }
+
+    button {
+        min-height: 52px;
+        font-size: 19px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<main class="container">
+
+<h1>Simple Calculator</h1>
+
+<p class="subtitle">
+Free Online Calculator by HerbMed Tools
+</p>
+
+<section class="calculator" aria-label="Simple Calculator">
+
+<div
+    class="display"
+    id="display"
+    role="status"
+    aria-live="polite"
+>0</div>
+
+<div class="buttons">
+
+<button class="clear" onclick="clearAll()" aria-label="Clear">AC</button>
+<button class="operator" onclick="backspace()" aria-label="Backspace">⌫</button>
+<button class="operator" onclick="chooseOperator('%')">%</button>
+<button class="operator" onclick="chooseOperator('/')">÷</button>
+
+<button onclick="appendNumber('7')">7</button>
+<button onclick="appendNumber('8')">8</button>
+<button onclick="appendNumber('9')">9</button>
+<button class="operator" onclick="chooseOperator('*')">×</button>
+
+<button onclick="appendNumber('4')">4</button>
+<button onclick="appendNumber('5')">5</button>
+<button onclick="appendNumber('6')">6</button>
+<button class="operator" onclick="chooseOperator('-')">−</button>
+
+<button onclick="appendNumber('1')">1</button>
+<button onclick="appendNumber('2')">2</button>
+<button onclick="appendNumber('3')">3</button>
+<button class="operator" onclick="chooseOperator('+')">+</button>
+
+<button class="zero" onclick="appendNumber('0')">0</button>
+<button onclick="appendDecimal()">.</button>
+<button class="equal" onclick="calculate()">=</button>
+
+</div>
+</section>
+
+<section class="instructions">
+<h2>How to Use</h2>
+<p>Enter numbers and select an arithmetic operation.</p>
+<p>Press the equals button to see your result.</p>
+<p>Use AC to clear all and the backspace button to delete the last digit.</p>
+<p>Use the percentage button to calculate a percentage.</p>
+</section>
+
+<footer>
+© 2026 HerbMed Tools. All Rights Reserved.
+</footer>
+
+</main>
+
+<script>
+const display = document.getElementById("display");
+
+let current = "0";
+let previous = null;
+let operator = null;
+let resetNext = false;
+
+function updateDisplay() {
+    display.textContent = current;
+}
+
+function appendNumber(number) {
+    if (resetNext || current === "Error") {
+        current = number;
+        resetNext = false;
+    } else {
+        current = current === "0" ? number : current + number;
+    }
+
+    updateDisplay();
+}
+
+function appendDecimal() {
+    if (resetNext || current === "Error") {
+        current = "0";
+        resetNext = false;
+    }
+
+    if (!current.includes(".")) {
+        current += ".";
+    }
+
+    updateDisplay();
+}
+
+function chooseOperator(nextOperator) {
+    if (current === "Error") return;
+
+    if (nextOperator === "%") {
+        current = formatNumber(Number(current) / 100);
+        resetNext = true;
+        updateDisplay();
+        return;
+    }
+
+    if (operator !== null && !resetNext) {
+        calculate();
+    }
+
+    previous = Number(current);
+    operator = nextOperator;
+    resetNext = true;
+}
+
+function calculate() {
+    if (operator === null || previous === null || current === "Error") {
+        return;
+    }
+
+    const second = Number(current);
+    let result;
+
+    switch (operator) {
+        case "+":
+            result = previous + second;
+            break;
+
+        case "-":
+            result = previous - second;
+            break;
+
+        case "*":
+            result = previous * second;
+            break;
+
+        case "/":
+            if (second === 0) {
+                current = "Error";
+                previous = null;
+                operator = null;
+                resetNext = true;
+                updateDisplay();
+                return;
+            }
+            result = previous / second;
+            break;
+    }
+
+    current = formatNumber(result);
+    previous = null;
+    operator = null;
+    resetNext = true;
+
+    updateDisplay();
+}
+
+function formatNumber(number) {
+    if (!Number.isFinite(number)) return "Error";
+
+    return String(Number(number.toPrecision(12)));
+}
+
+function clearAll() {
+    current = "0";
+    previous = null;
+    operator = null;
+    resetNext = false;
+    updateDisplay();
+}
+
+function backspace() {
+    if (resetNext || current === "Error") {
+        current = "0";
+        resetNext = false;
+    } else {
+        current = current.length > 1
+            ? current.slice(0, -1)
+            : "0";
+    }
+
+    updateDisplay();
+}
+
+document.addEventListener("keydown", function(event) {
+    const key = event.key;
+
+    if (/^[0-9]$/.test(key)) {
+        appendNumber(key);
+    } else if (key === ".") {
+        appendDecimal();
+    } else if (["+", "-", "*", "/"].includes(key)) {
+        chooseOperator(key);
+    } else if (key === "%") {
+        chooseOperator("%");
+    } else if (key === "Enter" || key === "=") {
+        event.preventDefault();
+        calculate();
+    } else if (key === "Backspace") {
+        backspace();
+    } else if (key === "Escape") {
+        clearAll();
+    }
+});
+</script>
+
+</body>
+</html>
