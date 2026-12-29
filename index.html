@@ -202,7 +202,7 @@ let resetNext = false;
 
 function updateDisplay() {
     display.textContent =
-        expression + (resetNext ? "" : current);
+        expression + (resetNext && operator !== null ? "" : current);
 }
 
 function appendNumber(number) {
