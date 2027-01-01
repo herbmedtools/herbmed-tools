@@ -1,13 +1,15 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>Percentage Calculator - Free Online Tool | HerbMed Tools</title>
-<meta name="description" content="Calculate percentages quickly and easily with our free online percentage calculator.">
+<title>Free Online Percentage Calculator | HerbMed Tools</title>
+
+<meta name="description" content="Calculate percentages online for free with HerbMed Tools. Find percentage values quickly and easily using our simple mobile-friendly calculator.">
+
 <meta name="robots" content="index, follow">
+
 <link rel="canonical" href="https://herbmedtools.github.io/herbmed-tools/percentage.html">
 
 <style>
@@ -17,38 +19,42 @@
 
 body {
     margin: 0;
-    padding: 20px;
+    padding: 20px 14px;
     font-family: Arial, sans-serif;
-    background: #f1f5f9;
-    color: #1e293b;
+    background: #f0f4f8;
+    color: #263238;
 }
 
 .container {
-    max-width: 500px;
-    margin: 35px auto;
+    max-width: 650px;
+    margin: 20px auto;
+}
+
+h1, h2 {
+    color: #176b3a;
+    text-align: center;
 }
 
 h1 {
-    text-align: center;
-    color: #166534;
-    font-size: 28px;
+    font-size: 30px;
 }
 
 .subtitle {
     text-align: center;
-    color: #64748b;
+    color: #687582;
+    line-height: 1.7;
     margin-bottom: 25px;
 }
 
-.calculator, .instructions {
+.calculator {
     background: white;
-    padding: 22px;
+    padding: 25px 20px;
     border-radius: 18px;
-    box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+    box-shadow: 0 5px 20px rgba(0,0,0,0.06);
 }
 
 .field {
-    margin-bottom: 18px;
+    margin-bottom: 20px;
 }
 
 label {
@@ -61,8 +67,9 @@ input {
     width: 100%;
     padding: 14px;
     font-size: 18px;
-    border: 2px solid #e2e8f0;
+    border: 1px solid #ccd5dd;
     border-radius: 10px;
+    background: white;
 }
 
 button {
@@ -75,10 +82,16 @@ button {
     font-size: 18px;
     font-weight: bold;
     cursor: pointer;
+    margin-top: 10px;
+    touch-action: manipulation;
 }
 
 button:active {
     transform: scale(0.98);
+}
+
+.clear {
+    background: #64748b;
 }
 
 .result {
@@ -88,26 +101,97 @@ button:active {
     border: 2px solid #bbf7d0;
     border-radius: 10px;
     text-align: center;
-    font-size: 22px;
+    font-size: 21px;
     font-weight: bold;
+    line-height: 1.7;
     overflow-wrap: anywhere;
 }
 
 .instructions {
     margin-top: 25px;
-    line-height: 1.7;
+    padding: 22px 20px;
+    background: white;
+    border-radius: 15px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+    line-height: 1.8;
+}
+
+.instructions h2 {
+    font-size: 23px;
+    margin-top: 20px;
+}
+
+.instructions h2:first-child {
+    margin-top: 0;
+}
+
+.instructions h3 {
+    color: #176b3a;
+    margin-top: 18px;
+}
+
+.instructions p,
+.instructions li {
+    color: #596775;
+    font-size: 16px;
+}
+
+.instructions li {
+    margin-bottom: 8px;
+}
+
+.formula {
+    background: #eef5f0;
+    padding: 15px;
+    border-radius: 9px;
+    text-align: center;
+    font-weight: bold;
+    color: #176b3a;
+    overflow-wrap: anywhere;
+}
+
+.navigation {
+    text-align: center;
+    margin: 30px 0;
+}
+
+.navigation a {
+    display: inline-block;
+    margin: 7px;
+    padding: 13px 18px;
+    border-radius: 9px;
+    background: white;
+    color: #176b3a;
+    text-decoration: none;
+    border: 1px solid #dce6df;
+    font-weight: bold;
+}
+
+.navigation a:hover {
+    background: #e5f2e9;
+}
+
+.home-link {
+    font-size: 19px;
+    padding: 17px 25px !important;
 }
 
 footer {
     text-align: center;
-    margin-top: 25px;
-    color: #64748b;
+    margin-top: 30px;
+    color: #687582;
     font-size: 14px;
+    line-height: 1.6;
 }
 
-@media (max-width: 360px) {
-    body {
-        padding: 10px;
+@media (max-width: 480px) {
+    h1 {
+        font-size: 26px;
+    }
+
+    .calculator,
+    .instructions {
+        padding: 20px 15px;
     }
 }
 </style>
@@ -117,69 +201,273 @@ footer {
 
 <main class="container">
 
-<h1>Percentage Calculator</h1>
+<h1>Free Online Percentage Calculator</h1>
 
-<p class="subtitle">Free Online Percentage Calculator by HerbMed Tools</p>
+<p class="subtitle">
+Calculate percentages quickly and easily with
+HerbMed Tools. Find the percentage value of any
+number using our free online calculator.
+</p>
 
 <section class="calculator">
 
 <div class="field">
-<label for="percentage">Percentage (%)</label>
-<input type="number" id="percentage" placeholder="Enter percentage" step="any">
+
+<label for="percentage">
+Percentage (%)
+</label>
+
+<input
+type="number"
+id="percentage"
+placeholder="Enter percentage"
+step="any"
+inputmode="decimal">
+
 </div>
 
 <div class="field">
-<label for="number">Number</label>
-<input type="number" id="number" placeholder="Enter number" step="any">
+
+<label for="number">
+Number
+</label>
+
+<input
+type="number"
+id="number"
+placeholder="Enter number"
+step="any"
+inputmode="decimal">
+
 </div>
 
-<button onclick="calculatePercentage()">Calculate</button>
+<button type="button"
+onclick="calculatePercentage()">
+Calculate Percentage
+</button>
 
-<div class="result" id="result" aria-live="polite">
+<div class="result"
+id="result"
+aria-live="polite"
+role="status">
+
 Your result will appear here.
+
 </div>
+
+<button type="button"
+class="clear"
+onclick="clearCalculator()">
+
+Clear All
+
+</button>
 
 </section>
 
 <section class="instructions">
-<h2>How to Use</h2>
-<p>Enter the percentage you want to calculate.</p>
-<p>Enter the number on which you want to calculate the percentage.</p>
-<p>Press Calculate to see the result.</p>
-<p>Example: 20% of 500 = 100.</p>
+
+<h2>About Percentage Calculator</h2>
+
+<p>
+HerbMed Tools Percentage Calculator is a free
+online tool designed to calculate percentages
+quickly and easily. Enter a percentage and a
+number to find the corresponding percentage value.
+</p>
+
+<p>
+This calculator is useful for everyday mathematics,
+shopping discounts, schoolwork, business calculations
+and other basic percentage problems.
+</p>
+
+<h2>How to Use the Percentage Calculator</h2>
+
+<ol>
+
+<li>Enter the percentage you want to calculate.</li>
+
+<li>Enter the number on which you want to
+calculate the percentage.</li>
+
+<li>Press the Calculate Percentage button.</li>
+
+<li>Your calculated result will appear below.</li>
+
+<li>Use Clear All to start a new calculation.</li>
+
+</ol>
+
+<h2>Percentage Formula</h2>
+
+<p>
+The percentage of a number is calculated using
+the following mathematical formula:
+</p>
+
+<div class="formula">
+Percentage Value = (Percentage ÷ 100) × Number
+</div>
+
+<h2>Calculation Examples</h2>
+
+<h3>Example 1: Calculate 20% of 500</h3>
+
+<p>
+(20 ÷ 100) × 500 = 100
+</p>
+
+<h3>Example 2: Calculate 15% of 200</h3>
+
+<p>
+(15 ÷ 100) × 200 = 30
+</p>
+
+<h3>Example 3: Calculate 50% of 800</h3>
+
+<p>
+(50 ÷ 100) × 800 = 400
+</p>
+
+<h2>Frequently Asked Questions</h2>
+
+<h3>Is this Percentage Calculator free?</h3>
+
+<p>
+Yes. This online percentage calculator
+is completely free to use.
+</p>
+
+<h3>How do I calculate a percentage of a number?</h3>
+
+<p>
+Enter the percentage and the number,
+then press the Calculate Percentage button.
+The result will appear automatically.
+</p>
+
+<h3>Can I calculate decimal percentages?</h3>
+
+<p>
+Yes. You can enter decimal values such as
+12.5%, 7.25% or 0.5%.
+</p>
+
+<h3>Can I use negative numbers?</h3>
+
+<p>
+Yes. The calculator supports negative numbers
+as well as positive numbers.
+</p>
+
+<h3>Do I need to install an application?</h3>
+
+<p>
+No. You can use this calculator directly
+in your mobile or desktop web browser.
+</p>
+
+<h2>Privacy and Security</h2>
+
+<p>
+All calculations are performed directly
+in your web browser. The numbers you enter
+are not uploaded to our server.
+</p>
+
 </section>
 
+<div class="navigation">
+
+<a class="home-link" href="index.html">
+← Back to Home
+</a>
+
+<h2>Explore More Free Tools</h2>
+
+<a href="calculator.html">
+Simple Calculator
+</a>
+
+<a href="image-resizer.html">
+Image Resizer
+</a>
+
+</div>
+
 <footer>
-© 2026 HerbMed Tools. All Rights Reserved.
+© 2027 HerbMed Tools. All Rights Reserved.
 </footer>
 
 </main>
 
 <script>
+
 function calculatePercentage() {
 
-    const percentage = document.getElementById("percentage").value;
-    const number = document.getElementById("number").value;
-    const resultBox = document.getElementById("result");
+    const percentageInput =
+        document.getElementById("percentage");
 
-    if (percentage.trim() === "" || number.trim() === "") {
-        resultBox.textContent = "Please enter both numbers.";
+    const numberInput =
+        document.getElementById("number");
+
+    const resultBox =
+        document.getElementById("result");
+
+    const percentage = percentageInput.value.trim();
+
+    const number = numberInput.value.trim();
+
+    if (percentage === "" || number === "") {
+
+        resultBox.textContent =
+            "Please enter both percentage and number.";
+
         return;
     }
 
     const p = Number(percentage);
+
     const n = Number(number);
 
     if (!Number.isFinite(p) || !Number.isFinite(n)) {
-        resultBox.textContent = "Please enter valid numbers.";
+
+        resultBox.textContent =
+            "Please enter valid numbers.";
+
         return;
     }
 
     const result = (p / 100) * n;
 
-    resultBox.textContent = p + "% of " + n + " = " +
+    if (!Number.isFinite(result)) {
+
+        resultBox.textContent =
+            "The result is too large to calculate.";
+
+        return;
+    }
+
+    const formattedResult =
         Number(result.toPrecision(12));
+
+    resultBox.textContent =
+        p + "% of " + n + " = " + formattedResult;
+
 }
+
+function clearCalculator() {
+
+    document.getElementById("percentage").value = "";
+
+    document.getElementById("number").value = "";
+
+    document.getElementById("result").textContent =
+        "Your result will appear here.";
+
+}
+
 </script>
 
 </body>
