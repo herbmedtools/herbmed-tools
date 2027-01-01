@@ -1,16 +1,18 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>Simple Calculator - Free Online Calculator | HerbMed Tools</title>
+<title>Free Online Simple Calculator | HerbMed Tools</title>
 
-<meta name="description" content="Use our free online calculator for addition, subtraction, multiplication and division.">
+<meta name="description" content="Use HerbMed Tools free online calculator for addition, subtraction, multiplication and division. Fast, simple and mobile friendly.">
 
 <meta name="robots" content="index, follow">
 
 <link rel="canonical" href="https://herbmedtools.github.io/herbmed-tools/calculator.html">
+
 <style>
 * {
     box-sizing: border-box;
@@ -18,34 +20,38 @@
 
 body {
     margin: 0;
-    padding: 20px;
+    padding: 20px 14px;
     font-family: Arial, sans-serif;
-    background: #f1f5f9;
-    color: #1e293b;
+    background: #f0f4f8;
+    color: #263238;
 }
 
 .container {
-    max-width: 420px;
-    margin: 35px auto;
+    max-width: 650px;
+    margin: 20px auto;
+}
+
+h1, h2 {
+    color: #176b3a;
+    text-align: center;
 }
 
 h1 {
-    text-align: center;
-    color: #166534;
-    font-size: 28px;
+    font-size: 30px;
 }
 
-.subtitle {
+.intro {
     text-align: center;
-    color: #64748b;
+    color: #687582;
+    line-height: 1.8;
     margin-bottom: 25px;
 }
 
 .calculator {
     background: white;
-    padding: 20px;
+    padding: 25px 20px;
     border-radius: 18px;
-    box-shadow: 0 5px 20px rgba(0,0,0,0.10);
+    box-shadow: 0 5px 20px rgba(0,0,0,0.06);
 }
 
 .display {
@@ -106,26 +112,61 @@ button:active {
 
 .instructions {
     margin-top: 25px;
-    padding: 15px;
+    padding: 20px;
     background: white;
     border-radius: 12px;
-    line-height: 1.7;
+    line-height: 1.8;
+}
+
+.instructions h2 {
+    margin-top: 0;
+}
+
+.navigation {
+    text-align: center;
+    margin: 30px 0;
+}
+
+.navigation a {
+    display: inline-block;
+    margin: 7px;
+    padding: 13px 18px;
+    border-radius: 9px;
+    background: white;
+    color: #176b3a;
+    text-decoration: none;
+    border: 1px solid #dce6df;
+    font-weight: bold;
+}
+
+.navigation a:hover {
+    background: #e5f2e9;
+}
+
+.home-link {
+    font-size: 19px;
+    padding: 17px 25px !important;
 }
 
 footer {
     text-align: center;
-    margin-top: 25px;
-    color: #64748b;
-    font-size: 14px;
+    color: #687582;
+    margin-top: 35px;
+    padding: 15px;
+    line-height: 1.6;
 }
 
-@media (max-width: 360px) {
-    body {
-        padding: 10px;
+@media (max-width: 480px) {
+    h1 {
+        font-size: 26px;
+    }
+
+    .calculator {
+        padding: 20px 15px;
     }
 
     button {
-        min-height: 52px;
+        min-height: 54px;
         font-size: 19px;
     }
 }
@@ -138,8 +179,11 @@ footer {
 
 <h1>Simple Calculator</h1>
 
-<p class="subtitle">
-Free Online Calculator by HerbMed Tools
+<p class="intro">
+Use our free online calculator for quick and accurate
+mathematical calculations. Perform addition, subtraction,
+multiplication and division easily.
+Your calculations are processed directly in your browser.
 </p>
 
 <section class="calculator" aria-label="Simple Calculator">
@@ -180,15 +224,54 @@ Free Online Calculator by HerbMed Tools
 </section>
 
 <section class="instructions">
-<h2>How to Use</h2>
-<p>Enter numbers and select arithmetic operations.</p>
-<p>You can enter multiple numbers in one calculation.</p>
-<p>Press equals to see the final result.</p>
-<p>Use AC to clear all and Backspace to delete the last character.</p>
+
+<h2>How to Use the Simple Calculator</h2>
+
+<p><strong>1. Enter Numbers:</strong>
+Tap the number buttons to enter your calculation.</p>
+
+<p><strong>2. Select an Operation:</strong>
+Choose addition (+), subtraction (−),
+multiplication (×) or division (÷).</p>
+
+<p><strong>3. Calculate:</strong>
+Press the equals (=) button to see your result.</p>
+
+<p><strong>4. Clear:</strong>
+Press AC to clear the entire calculation.</p>
+
+<p><strong>5. Delete:</strong>
+Use the backspace (⌫) button to remove the last character.</p>
+
+<p><strong>6. Decimal Numbers:</strong>
+Use the decimal point (.) for calculations
+involving fractions.</p>
+
+<p>You can also use your keyboard to enter numbers
+and perform calculations.</p>
+
 </section>
 
+<div class="navigation">
+
+<a class="home-link" href="index.html">
+← Back to Home
+</a>
+
+<h2>Explore More Free Tools</h2>
+
+<a href="percentage.html">
+Percentage Calculator
+</a>
+
+<a href="image-resizer.html">
+Image Resizer
+</a>
+
+</div>
+
 <footer>
-© 2026 HerbMed Tools. All Rights Reserved.
+© 2027 HerbMed Tools. All Rights Reserved.
 </footer>
 
 </main>
