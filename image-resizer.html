@@ -1,1 +1,548 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Resize images online for free. Change image width and height while maintaining aspect ratio. No upload required.">
+<title>Free Online Image Resizer | HerbMed Tools</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 20px 14px;
+  font-family: Arial, sans-serif;
+  background: #f0f4f8;
+  color: #263238;
+}
+
+.container {
+  max-width: 650px;
+  margin: 20px auto;
+}
+
+h1, h2 {
+  color: #176b3a;
+  text-align: center;
+}
+
+h1 {
+  font-size: 30px;
+}
+
+.intro {
+  text-align: center;
+  color: #687582;
+  line-height: 1.7;
+  margin-bottom: 25px;
+}
+
+.card {
+  background: white;
+  padding: 25px 20px;
+  border-radius: 18px;
+  box-shadow: 0 5px 20px rgba(0,0,0,0.06);
+}
+
+label {
+  display: block;
+  font-weight: bold;
+  margin: 18px 0 8px;
+}
+
+input, select {
+  width: 100%;
+  padding: 13px;
+  border: 1px solid #ccd5dd;
+  border-radius: 8px;
+  font-size: 16px;
+  background: white;
+}
+
+input[type="checkbox"] {
+  width: auto;
+  margin-right: 8px;
+  transform: scale(1.2);
+}
+
+input[type="range"] {
+  padding: 0;
+}
+
+.preview {
+  text-align: center;
+  margin: 20px 0;
+}
+
+.preview img {
+  max-width: 100%;
+  max-height: 300px;
+  border-radius: 10px;
+  object-fit: contain;
+}
+
+.dimensions {
+  background: #eef5f0;
+  padding: 13px;
+  border-radius: 8px;
+  line-height: 1.8;
+  margin-top: 15px;
+}
+
+button {
+  width: 100%;
+  padding: 15px;
+  border: none;
+  border-radius: 9px;
+  background: #168044;
+  color: white;
+  font-size: 17px;
+  font-weight: bold;
+  cursor: pointer;
+  margin-top: 18px;
+}
+
+button:hover {
+  background: #106b36;
+}
+
+button:disabled {
+  background: #9ca9a1;
+  cursor: not-allowed;
+}
+
+.download {
+  background: #176b3a;
+}
+
+.reset {
+  background: #64748b;
+}
+
+#status {
+  text-align: center;
+  margin-top: 15px;
+  line-height: 1.6;
+  color: #176b3a;
+  font-weight: bold;
+}
+
+.navigation {
+  text-align: center;
+  margin: 25px 0;
+  line-height: 2.5;
+}
+
+.navigation a {
+  display: inline-block;
+  margin: 5px;
+  padding: 9px 15px;
+  border-radius: 7px;
+  background: white;
+  color: #176b3a;
+  text-decoration: none;
+  border: 1px solid #dce6df;
+  font-weight: bold;
+}
+
+.navigation a:hover {
+  background: #e5f2e9;
+}
+
+footer {
+  text-align: center;
+  color: #687582;
+  margin-top: 35px;
+  padding: 15px;
+}
+
+@media (max-width: 480px) {
+  h1 {
+    font-size: 25px;
+  }
+
+  .card {
+    padding: 20px 15px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>Image Resizer</h1>
+
+<p class="intro">
+Resize your images online for free.
+Change image dimensions easily without uploading
+your pictures to any server.
+</p>
+
+<div class="card">
+
+<label for="imageInput">Select Your Image</label>
+
+<input type="file" id="imageInput" accept="image/jpeg,image/png,image/webp">
+
+<div class="preview">
+<img id="previewImage" alt="Image preview" hidden>
+</div>
+
+<div class="dimensions" id="originalInfo">
+<strong>Original Image:</strong>
+Waiting for image...
+</div>
+
+<label for="width">New Width (pixels)</label>
+<input type="number" id="width" min="1" max="12000" placeholder="Enter width">
+
+<label for="height">New Height (pixels)</label>
+<input type="number" id="height" min="1" max="12000" placeholder="Enter height">
+
+<label>
+<input type="checkbox" id="ratio" checked>
+Maintain Aspect Ratio
+</label>
+
+<label for="format">Output Format</label>
+<select id="format">
+<option value="image/jpeg">JPG</option>
+<option value="image/png">PNG</option>
+<option value="image/webp">WebP</option>
+</select>
+
+<label for="quality">
+Image Quality: <span id="qualityValue">90%</span>
+</label>
+
+<input type="range" id="quality" min="10" max="100" value="90">
+
+<button type="button" id="resizeBtn" disabled>
+Resize Image
+</button>
+
+<div class="dimensions" id="resultInfo" hidden></div>
+
+<div class="preview">
+<img id="resultImage" alt="Resized image preview" hidden>
+</div>
+
+<button type="button" id="downloadBtn" class="download" hidden>
+Download Resized Image
+</button>
+
+<button type="button" id="resetBtn" class="reset">
+Clear and Start Again
+</button>
+
+<p id="status" aria-live="polite">
+Please select an image to begin.
+</p>
+
+</div>
+
+<div class="navigation">
+
+<a href="index.html">← Back to Home</a>
+
+<h3>Explore More Free Tools</h3>
+
+<a href="calculator.html">Simple Calculator</a>
+
+<a href="percentage.html">Percentage Calculator</a>
+
+</div>
+
+<footer>
+© 2027 HerbMed Tools. All Rights Reserved.
+</footer>
+
+</div>
+
+<script>
+const imageInput = document.getElementById("imageInput");
+const previewImage = document.getElementById("previewImage");
+const widthInput = document.getElementById("width");
+const heightInput = document.getElementById("height");
+const ratioInput = document.getElementById("ratio");
+const formatInput = document.getElementById("format");
+const qualityInput = document.getElementById("quality");
+const qualityValue = document.getElementById("qualityValue");
+const resizeBtn = document.getElementById("resizeBtn");
+const downloadBtn = document.getElementById("downloadBtn");
+const resultImage = document.getElementById("resultImage");
+const originalInfo = document.getElementById("originalInfo");
+const resultInfo = document.getElementById("resultInfo");
+const status = document.getElementById("status");
+const resetBtn = document.getElementById("resetBtn");
+
+let originalWidth = 0;
+let originalHeight = 0;
+let originalURL = null;
+let downloadURL = null;
+
+function showStatus(message) {
+  status.textContent = message;
+}
+
+imageInput.addEventListener("change", function() {
+
+  const file = this.files[0];
+
+  if (!file) return;
+
+  if (!["image/jpeg", "image/png", "image/webp"].includes(file.type)) {
+    showStatus("Please select a JPG, PNG or WebP image.");
+    this.value = "";
+    return;
+  }
+
+  if (originalURL) URL.revokeObjectURL(originalURL);
+
+  originalURL = URL.createObjectURL(file);
+
+  const image = new Image();
+
+  image.onload = function() {
+
+    originalWidth = image.naturalWidth;
+    originalHeight = image.naturalHeight;
+
+    if (!originalWidth || !originalHeight) {
+      showStatus("Invalid image dimensions.");
+      return;
+    }
+
+    previewImage.src = originalURL;
+    previewImage.hidden = false;
+
+    widthInput.value = originalWidth;
+    heightInput.value = originalHeight;
+
+    originalInfo.innerHTML =
+      "<strong>Original Image:</strong><br>" +
+      originalWidth + " × " + originalHeight + " pixels";
+
+    resultImage.hidden = true;
+    resultInfo.hidden = true;
+    downloadBtn.hidden = true;
+    resizeBtn.disabled = false;
+
+    if (downloadURL) {
+      URL.revokeObjectURL(downloadURL);
+      downloadURL = null;
+    }
+
+    showStatus("Image loaded successfully!");
+
+  };
+
+  image.onerror = function() {
+    showStatus("Unable to load this image.");
+  };
+
+  image.src = originalURL;
+
+});
+
+widthInput.addEventListener("input", function() {
+
+  if (ratioInput.checked && originalWidth > 0) {
+
+    const newWidth = Number(this.value);
+
+    if (newWidth > 0) {
+      heightInput.value = Math.round(
+        newWidth * originalHeight / originalWidth
+      );
+    }
+  }
+
+});
+
+heightInput.addEventListener("input", function() {
+
+  if (ratioInput.checked && originalHeight > 0) {
+
+    const newHeight = Number(this.value);
+
+    if (newHeight > 0) {
+      widthInput.value = Math.round(
+        newHeight * originalWidth / originalHeight
+      );
+    }
+  }
+
+});
+
+qualityInput.addEventListener("input", function() {
+  qualityValue.textContent = this.value + "%";
+});
+
+resizeBtn.addEventListener("click", function() {
+
+  const newWidth = Number(widthInput.value);
+  const newHeight = Number(heightInput.value);
+
+  if (!originalWidth || !originalHeight) {
+    showStatus("Please select an image first.");
+    return;
+  }
+
+  if (
+    !Number.isInteger(newWidth) ||
+    !Number.isInteger(newHeight) ||
+    newWidth < 1 ||
+    newHeight < 1 ||
+    newWidth > 12000 ||
+    newHeight > 12000
+  ) {
+    showStatus("Enter valid dimensions between 1 and 12000.");
+    return;
+  }
+
+  if (newWidth * newHeight > 40000000) {
+    showStatus("Image dimensions are too large. Please use smaller dimensions.");
+    return;
+  }
+
+  resizeBtn.disabled = true;
+  showStatus("Resizing image...");
+
+  const canvas = document.createElement("canvas");
+  const context = canvas.getContext("2d");
+
+  canvas.width = newWidth;
+  canvas.height = newHeight;
+
+  const image = new Image();
+
+  image.onload = function() {
+
+    try {
+
+      const selectedFormat = formatInput.value;
+
+      if (selectedFormat === "image/jpeg") {
+        context.fillStyle = "#ffffff";
+        context.fillRect(0, 0, newWidth, newHeight);
+      }
+
+      context.drawImage(image, 0, 0, newWidth, newHeight);
+
+      canvas.toBlob(function(blob) {
+
+        resizeBtn.disabled = false;
+
+        if (!blob) {
+          showStatus("Could not resize this image.");
+          return;
+        }
+
+        if (downloadURL) {
+          URL.revokeObjectURL(downloadURL);
+        }
+
+        downloadURL = URL.createObjectURL(blob);
+
+        resultImage.src = downloadURL;
+        resultImage.hidden = false;
+
+        resultInfo.innerHTML =
+          "<strong>Resized Image:</strong><br>" +
+          newWidth + " × " + newHeight + " pixels<br>" +
+          "File Size: " + (blob.size / 1024).toFixed(2) + " KB";
+
+        resultInfo.hidden = false;
+        downloadBtn.hidden = false;
+
+        showStatus("Image resized successfully!");
+
+      }, selectedFormat, Number(qualityInput.value) / 100);
+
+    } catch (error) {
+      resizeBtn.disabled = false;
+      showStatus("An error occurred while resizing the image.");
+    }
+
+  };
+
+  image.onerror = function() {
+    resizeBtn.disabled = false;
+    showStatus("Unable to process this image.");
+  };
+
+  image.src = originalURL;
+
+});
+
+downloadBtn.addEventListener("click", function() {
+
+  if (!downloadURL) return;
+
+  const extensions = {
+    "image/jpeg": "jpg",
+    "image/png": "png",
+    "image/webp": "webp"
+  };
+
+  const extension = extensions[formatInput.value];
+
+  const link = document.createElement("a");
+
+  link.href = downloadURL;
+  link.download = "herbmed-resized-image." + extension;
+
+  document.body.appendChild(link);
+  link.click();
+  link.remove();
+
+});
+
+resetBtn.addEventListener("click", function() {
+
+  imageInput.value = "";
+
+  if (originalURL) {
+    URL.revokeObjectURL(originalURL);
+    originalURL = null;
+  }
+
+  if (downloadURL) {
+    URL.revokeObjectURL(downloadURL);
+    downloadURL = null;
+  }
+
+  originalWidth = 0;
+  originalHeight = 0;
+
+  previewImage.removeAttribute("src");
+  resultImage.removeAttribute("src");
+
+  previewImage.hidden = true;
+  resultImage.hidden = true;
+
+  widthInput.value = "";
+  heightInput.value = "";
+
+  originalInfo.innerHTML =
+    "<strong>Original Image:</strong> Waiting for image...";
+
+  resultInfo.hidden = true;
+  downloadBtn.hidden = true;
+  resizeBtn.disabled = true;
+
+  showStatus("Please select an image to begin.");
+
+});
+
+</script>
+
+</body>
+</html>
