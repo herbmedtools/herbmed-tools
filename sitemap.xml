@@ -16,8 +16,10 @@
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://github.io</loc>
+<url>
+    <loc>https://herbmedtools.github.io/herbmed-tools/image-resizer.html</loc>
     <lastmod>2027-01-02</lastmod>
     <priority>0.8</priority>
   </url>
+    
 </urlset>
